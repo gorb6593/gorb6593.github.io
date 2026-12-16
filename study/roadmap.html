@@ -1,0 +1,76 @@
+---
+layout: post
+title: 학습 로드맵
+permalink: /study/roadmap/
+back_url: /study/
+back_label: 공부 기록 목록
+robots: "noindex, nofollow"
+tracking: false
+sitemap: false
+---
+{%- assign status_label = "todo:예정,doing:진행 중,done:완료" | split: "," -%}
+<p>roadmap.sh 방식으로 주제를 단계별로 정리하고, 공부한 노트를 연결합니다. 항목을 누르면 세부 주제가 열립니다.</p>
+
+<nav class="roadmap-tabs" aria-label="로드맵 선택">
+  {%- for track in site.data.roadmap.tracks %}
+    <a href="#{{ track.id }}">{{ track.title | escape }}</a>
+  {%- endfor %}
+</nav>
+
+<div class="roadmap-legend" aria-label="범례">
+  <span class="rm-dot rm-todo"></span>예정
+  <span class="rm-dot rm-doing"></span>진행 중
+  <span class="rm-dot rm-done"></span>완료
+</div>
+
+{%- for track in site.data.roadmap.tracks %}
+  {%- assign total = 0 -%}{%- assign done = 0 -%}{%- assign doing = 0 -%}
+  {%- for stage in track.stages -%}{%- for t in stage.topics -%}
+    {%- assign total = total | plus: 1 -%}
+    {%- if t.status == "done" -%}{%- assign done = done | plus: 1 -%}{%- elsif t.status == "doing" -%}{%- assign doing = doing | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}{%- endfor -%}
+  {%- assign pct = done | times: 100 | divided_by: total -%}
+
+  <section class="roadmap-track" id="{{ track.id }}">
+    <h2>{{ track.title | escape }}</h2>
+    <p class="roadmap-desc">{{ track.description | escape }}</p>
+    <div class="roadmap-progress" role="img" aria-label="완료 {{ done }}개 / 전체 {{ total }}개">
+      <div class="roadmap-bar"><span style="width: {{ pct }}%"></span></div>
+      <span class="roadmap-count">완료 {{ done }} · 진행 {{ doing }} · 전체 {{ total }}</span>
+    </div>
+
+    <ol class="roadmap-stages">
+      {%- for stage in track.stages %}
+        <li class="roadmap-stage">
+          <h3 class="roadmap-stage-title">{{ stage.title | escape }}</h3>
+          <div class="roadmap-topics">
+            {%- for topic in stage.topics %}
+              {%- assign notes = site.study | where: "roadmap", topic.id | sort: "date" | reverse -%}
+              <details class="roadmap-node rm-{{ topic.status }}" id="{{ topic.id }}">
+                <summary>
+                  <span class="rm-dot rm-{{ topic.status }}" aria-hidden="true"></span>
+                  <span class="roadmap-node-title">{{ topic.title | escape }}</span>
+                  {%- if notes.size > 0 -%}<span class="roadmap-notes-badge">노트 {{ notes.size }}</span>{%- endif -%}
+                </summary>
+                <div class="roadmap-node-body">
+                  <ul class="roadmap-items">
+                    {%- for item in topic.items %}<li>{{ item | escape }}</li>{%- endfor %}
+                  </ul>
+                  {%- if notes.size > 0 %}
+                    <ul class="roadmap-note-links">
+                      {%- for note in notes %}
+                        <li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a> <time>{{ note.date | date: "%Y.%m.%d" }}</time></li>
+                      {%- endfor %}
+                    </ul>
+                  {%- else -%}
+                    <p class="roadmap-empty">연결된 노트 없음. 노트 front matter에 <code>roadmap: {{ topic.id }}</code> 추가</p>
+                  {%- endif %}
+                </div>
+              </details>
+            {%- endfor %}
+          </div>
+        </li>
+      {%- endfor %}
+    </ol>
+  </section>
+{%- endfor %}
