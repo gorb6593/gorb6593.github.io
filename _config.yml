@@ -3,16 +3,17 @@ repository: gorb6593/gorb6593.github.io
 
 # Content configuration version
 version: 2
+lang: ko
 
 # Personal info
 name: 이해규
-title: Software Engineer
+title: Backend Engineer
 email: gorb6593@naver.com
 phone: 010-8613-9192
 #website: https://gorb6593.github.io
 
-# Dark Mode (true/false/never)
-darkmode: false
+# Dark Mode (auto/true/never)
+darkmode: auto
 
 # Social links
 linkedin_username: gorb6593
@@ -27,249 +28,123 @@ additional_links:
     url: https://harrystroy.tistory.com
 
 # About Section
+about_title: 소개
 about_profile_image: images/profile.jpeg
-about_content: ""
 about_highlights:
-  - title: 5년 차 백엔드 전문가
-    description: Java, Spring Boot, AWS 기반으로 안정적인 서버와 운영 시스템을 구축합니다.
-  - title: 사업 성과 지향
-    description: 세무 신고 기간 75% 단축하며 성과 달성을 우선했습니다.
-  - title: 도메인 적응력
-    description: 프로세스를 기획·제안하여 수동 업무 비중의 80% 이상을 시스템화했습니다.
-  - title: 성장하는 개발자
-    description: 사내 자기계발 1위를 기록한 꾸준함으로 기술을 실무에 빠르게 녹여냅니다.
-  - title: 사업 이해도
-    description: 앱을 개발 및 운영하며 사업의 전 과정을 경험하고 있으며 광고를 통한 수익도 창출하고 있습니다.
+  - title: 백엔드 개발
+    description: Java, Spring Boot, AWS를 기반으로 요양 ERP, 세무 플랫폼, 교육 서비스의 백엔드를 개발하고 운영합니다.
+  - title: 레거시 개선·자동화
+    description: 요양 ERP의 평균 API 응답을 3초에서 0.5초로 줄이고, 세무 신고 준비 기간을 4주에서 1주로 단축했습니다.
+  - title: AI 업무 지원
+    description: 요양 일지 초안 작성 기능을 개발하고, AI 에이전트를 활용한 스크래퍼 분석·수정·테스트 절차를 표준화했습니다.
+  - title: 개인 앱 운영
+    description: Flutter로 아이캠과 마음기록을 기획·개발하고, 출시 후 운영과 마케팅까지 맡고 있습니다.
 
 content:
-  - title: Experience
+  - id: experience
+    title: 경력
     layout: list
     content:
-      - layout: left
-        title: 기웅정보통신
+      - title: 기웅정보통신
         link: https://www.kwic.co.kr/main.do
         caption: 2025.03 ~ 현재
-        description: |
-          **요양 서비스 플랫폼** (전체 주간보호기관 중 약 10% 고객 보유)
-          
-          **요양 시스템 전면 리뉴얼** (주·야간보호 ERP 2025.03 ~ 2025.12)
-          - **PHP → Java Spring Boot, Vue.js 전환** 마이그레이션 주도(API 평균 응답속도 3초 → 0.5초) 
-          - OzReport 연동을 통한 약 50개의 PDF 다운로드 및 인쇄 프로세스 구축(문서 발행 오류 1% 미만) 
-          - 국민건강보험공단 스크래핑 자동화를 통한 실무 업무 시간 단축(주당 10시간)
-          
-          **이지케어 앱 신규개발** (2025.12 ~ 2026.02)
-          - 히스토리 부재로 중단되었던 레거시 Flutter 앱을 리팩토링해 전면 문서화 및 코드리뷰
-          - FCM 기반 푸시 알림 시스템 구축
-          - 하이브리드 웹뷰 구조 개선으로 신규 기능(주·야간보호) 업데이트
+        description: 주·야간보호 ERP와 이지케어 앱 개발
+        projects:
+          - scraping-legacy-ax
+          - care-erp-advancement
+          - easycare-app
+          - care-erp-renewal
 
-          **요양 시스템 고도화** (주·야간보호 ERP 2026.02 ~ 2026.05)
-          - NICE 결제 연동 및 관리자 페이지 개발
-          - AI 업무 지원 기능을 통한 요양 일지 초안 작성 보조 (작성 시간 60% 단축)
-          - 세무 서비스 통합 개발로 기관 정산 및 신고 프로세스 일원화
-
-      - layout: left
-        title: 리드넘버
+      - title: 리드넘버
         link: https://readnumber.com
+        sub_title: 개발 셀장
         caption: 2023.11 ~ 2025.02
-        description: |
-          **고객수 5,000명**의 세무 서비스 플랫폼 (일 500만 건 스크래핑)
+        description: 세무 서비스 플랫폼 개발·운영
+        projects:
+          - tax-filing
+          - filing-status
+          - scraper-infrastructure
+          - customer-registration
 
-          **부가세/종합소득세 신고 시스템 고도화** (2024.01 ~ 2024.05)
-          - 홈택스/배달앱 API 연동으로 매출 데이터 **자동 수집 시스템** 구축
-          - Spring Batch 기반 데이터 검증/전처리 자동화로 **신고 준비 기간 75% 단축** (4주 → 1주)
-
-          **신고 상황 알리미 서비스** (2024.06)
-          - 종합소득세/부가가치세 신고 진행 현황 **실시간 모니터링 시스템** 구축
-          - 서비스 오픈 후 **누적 방문 1만회 이상** 달성 (전체 고객 5,000명 대비 200% 도달)
-
-          **서버 안정화 작업** (2024.08 ~ 2025.10)
-          - KT Cloud -> AWS 서버 이전 작업
-          - 45개의 스크래핑 서버 -> 1개의 서버에 통합 및 안정화
-          
-          **레거시 시스템 개선 및 유지보수** (2024.01 ~ 2025.02)
-          - 수임동의 프로세스 자동화로 **고객 등록 시간 70% 단축**
-          - 고객 상태 자동변경 배치 고도화로 **상태 관리 정확도 99%** 달성
-
-      - layout: left
-        title: 챔프스터디(해커스)
+      - title: 챔프스터디(해커스)
         link: https://www.hackers.com
         sub_title: 통합인프라개발팀
-        caption: 2022.08 ~ 2023.11
-        description: |
-          **해커스** 교육 플랫폼 (연 1200억 매출액)
+        caption: 2022.08 ~ 2023.12
+        description: 해커스 교육 플랫폼 개발·운영
+        projects:
+          - exam-results
+          - mock-exams
+          - learning-statistics
+          - shared-api
+          - education-events
 
-          **합격/불합격 인증 서비스 개발** (2023.01 ~ 2023.11)
-          - 자격증 시험 응시생 간 점수 비교 서비스 구축 (누적 참여자 800명)
-          - 발표 전 미리 합격 가능성 예측 정보 제공
-          - 관리자용 사용자 정보 관리 기능 개발
-
-          **모의고사 시스템 개발**
-          - 모의고사 선택 및 응시 서비스 전체 설계/개발
-          - 관리자(강사)용 문제 관리 시스템 구축
-          - 데이터 비교/분석 **시각화 대시보드** 개발
-
-          **통합 API 개발 및 유지보수** (2022.08 ~ 2023.11)
-          - 해커스 전체 사이트 유지보수
-          - 해커스 전체 사이트 **공통 API** 설계 및 개발 (쿠폰 및 권한)
-          - 각종 이벤트 전담 개발 
-
-      - layout: left
-        title: 널리소프트
+      - title: 널리소프트
         link: https://ssem.kr
-        sub_title: 개발팀
-        caption: 2022.01 ~ 2022.07 (7개월)
-        description: |
-          **쌤157 서비스** 세금 스타트업
+        sub_title: 백엔드 개발 인턴
+        caption: 2022.01 ~ 2022.07
+        description: 쌤157 관리자 도구 개발
+        projects:
+          - chatbot-statistics
+          - admin-permissions
 
-          **관리자용 통계 시스템 개발** (2022.04 ~ 2022.07)
-          - 챗봇 사용자 통계 **시각화 대시보드** 개발
-          - 마케팅 팀 요구사항 기반 통계 사이트 고도화
-          - 통계 쿼리 배치 최적화
-
-          **MSA 어드민 사이트 개발** (2022.01 ~ 2022.04)
-          - MSA 환경 관리자용 통합 어드민 시스템 설계/개발
-          - 관리자 권한 테이블 설계 및 RBAC 구현
-          - 권한 요청/승인 알림 시스템 개발
-
-  - title: Projects
+  - id: projects
+    title: 개인 프로젝트
     layout: list
     content:
-      - layout: left
-        title: 아이캠
+      - project: icam
         compact: true
-        badge: 개인 프로젝트
-        sub_title: CCTV 모니터링 앱
-        caption: 2024
         store_link: https://apps.apple.com/kr/app/아이캠/id6755982767
-        store_label: App Store 바로가기
+        store_label: App Store
         android_link: https://play.google.com/store/apps/developer?id=이해규
-        android_label: Android 바로가기
-        additional_links:
-          - title: App Store
-            icon: fab fa-app-store
-            url: https://apps.apple.com/kr/app/아이캠/id6755982767
-          - title: Play Store
-            icon: fab fa-google-play
-            url: https://play.google.com/store/apps/developer?id=이해규
-        description: |
-          **CCTV 모니터링 앱 (Flutter)**
-          - 사업 전체 프로세스 경험 (기획 → 개발 → 운영 → 마케팅)
-          - 스마트폰에 있는 카메라를 이용한 촬영 및 실시간 스트리밍
+        android_label: Google Play
 
-      - layout: left
-        title: 마음기록
+      - project: maeumgirok
         compact: true
-        badge: 개인 프로젝트
-        sub_title: 상담 및 채팅 앱
-        caption: 2024
         store_link: https://apps.apple.com/kr/app/마음기록/id6753328068
-        store_label: App Store 바로가기
-        additional_links:
-          - title: App Store
-            icon: fab fa-app-store
-            url: https://apps.apple.com/kr/app/마음기록/id6753328068
-        description: |
-          **상담 및 채팅 앱 (Flutter)**
-          - 사업 전체 프로세스 경험 (기획 → 개발 → 운영 → 마케팅)
-          - 실시간 채팅, 예약, 기분 기록이 있는 상담앱
+        store_label: App Store
 
-#      - layout: left
-#        title: 기획자 없이 일하는 방법
-#        compact: true
-#        badge: 에세이
-#        sub_title: 기획자 없는 환경에서 제품을 만드는 방식
-#        caption: 2026.04
-#        title_link: /2026/04/23/harry-1.html
-#        description: |
-#          **기획자 없이 혼자 기획과 개발을 함께 맡을 때 실제로 쓰는 방법을 정리한 글입니다.**
-
-#      - layout: left
-#        title: 고객 등록 프로세스 개선
-#        compact: true
-#        badge: 리드넘버
-#        sub_title: 세무 플랫폼 운영 효율화 사례
-#        caption: 2024.03
-#        title_link: /2024/03/01/rn-1.html
-#        description: |
-#          **등록 절차를 다시 설계해 고객 등록 시간을 70% 단축한 개선 사례입니다.**
-#
-#          - 수임동의와 고객 상태 변경 과정을 자동화해 반복 업무를 줄였습니다.
-#          - 운영팀 관점의 병목을 분석하고, 실제로 어떤 기준으로 개선했는지 정리했습니다.
-#          - 앞으로 비슷한 글을 추가할 때 참고할 수 있는 예시 포맷입니다.
-
-#      - layout: left
-#        title: 요양 시스템 전면 리뉴얼
-#        compact: true
-#        badge: 기웅정보통신
-#        sub_title: 주·야간보호 ERP 리뉴얼 회고
-#        caption: 2024.04
-#        title_link:  https://www.notion.so/3497ef09c555804798d9cc34ed45ce53
-
-#      - layout: left
-#        title: 이지케어 앱 신규개발
-#        compact: true
-#        badge: 기웅정보통신
-#        sub_title: Flutter 앱 현대화 및 푸시 알림 회고
-#        caption: 2024.04
-#        title_link: /2024/04/11/easycare-app-launch-retrospective.html
-#
-#      - layout: left
-#        title: 요양 시스템 고도화
-#        compact: true
-#        badge: 기웅정보통신
-#        sub_title: 결제 연동, 관리자 기능, AI 지원 회고
-#        caption: 2024.04
-#        title_link: /2024/04/12/care-erp-advancement-retrospective.html
-#
-#      - layout: left
-#        title: 부가세/종합소득세 신고 시스템 고도화
-#        compact: true
-#        badge: 리드넘버
-#        sub_title: Spring Batch 자동화로 신고 준비 기간 단축
-#        caption: 2024.04
-#        title_link: /2024/04/13/tax-filing-system-retrospective.html
-
-  - title: Skill
+  - id: skill
+    title: 기술
     layout: text
     content: |
-      현재 업무에 사용 중이거나 사용했던 기술들입니다.
+      - **백엔드** · Java, Spring Boot, Spring Batch, PHP, JPA, Querydsl, MyBatis, Gradle
+      - **데이터베이스·인프라** · MySQL, MariaDB, AWS, KT Cloud, Docker, Linux, Git
+      - **프런트엔드·앱** · JavaScript, TypeScript, Vue.js, React, Flutter
+      - **AI 개발 도구** · Claude Code
 
-      **Backend**
-      - Java, Spring Boot, PHP 
-      - JPA, Querydsl, MyBatis
-      - Gradle
+  - id: credentials
+    title: 학력·자격
+    layout: text
+    content: |
+      - **한국방송통신대학교 컴퓨터과학과** · 학사 졸업 (2025.07)
+      - **SQLD** · 한국데이터산업진흥원 (2024.06)
 
-      **DevOps**
-      - MySQL, MariaDB
-      - AWS (EC2, RDS, S3), KT Cloud
-      - Docker, Linux
-      - Git, GitHub
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  study:
+    output: true
+    permalink: /study/:name/
 
-      **Frontend**
-      - JavaScript, Vue.js
-      
-      **APP**
-      - Flutter
-
-#  - title: Education
-#    layout: list
-#    content:
-#      - layout: top-right
-#        title: 한국방송통신대학교
-#        sub_title: 컴퓨터과학과 (졸업)
-#        caption: 2022.08 ~ 2025.07
-#
-#      - layout: top-right
-#        title: 멀티캠퍼스
-#        sub_title: 빅데이터를 활용한 IoT 시스템 개발 (6개월 과정)
-#        caption: 2021.12
-#        link: https://github.com/gorb6593/FinalWork
-#        link_text: GitHub
-#
-#  - title: Certifications
-#    layout: text
-#    content: |
-#      - **SQLD** - 한국데이터산업진흥원 (2024.06)
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: post
+      back_url: /#experience
+      back_label: 경력으로
+  - scope:
+      path: ""
+      type: study
+    values:
+      layout: post
+      back_url: /study/
+      back_label: 공부 기록 목록
+      robots: "noindex, nofollow"
+      tracking: false
+      sitemap: false
 
 # Footer
 footer_show_references: true
@@ -283,6 +158,7 @@ plugins:
   - jekyll-seo-tag
 
 exclude:
+  - README.md
   - Gemfile
   - Gemfile.lock
   - node_modules

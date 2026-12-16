@@ -1,0 +1,164 @@
+# status: todo(예정) / doing(진행 중) / done(완료)
+# 노트와 연결: _study/*.md front matter에 `roadmap: <id>` 를 쓰면 해당 항목에 링크됩니다.
+tracks:
+  - id: security
+    title: 정보보안기사
+    description: KISA 출제기준 5과목. 백엔드 개발자 관점에서 실무와 연결해 정리합니다.
+    stages:
+      - title: 1. 정보보안 일반
+        topics:
+          - id: sec-crypto
+            title: 암호학
+            status: todo
+            items: [대칭키·비대칭키, 해시, MAC, 전자서명, 키 관리, PKI]
+          - id: sec-auth
+            title: 인증·접근통제
+            status: todo
+            items: [인증 방식, SSO·OAuth, 접근통제 모델, 생체인식]
+      - title: 2. 시스템 보안
+        topics:
+          - id: sec-os
+            title: 운영체제 보안
+            status: doing
+            items: [리눅스 권한·계정, 로그 분석, 윈도우 보안, 파일시스템]
+          - id: sec-server
+            title: 서버·DB 보안
+            status: todo
+            items: [서버 취약점 점검, DB 접근통제, 암호화, 백업]
+          - id: sec-malware
+            title: 악성코드·침해 분석
+            status: todo
+            items: [악성코드 유형, 버퍼 오버플로, 포렌식 기초]
+      - title: 3. 네트워크 보안
+        topics:
+          - id: sec-tcpip
+            title: TCP/IP와 프로토콜
+            status: todo
+            items: [TCP/UDP, ARP·ICMP, DNS, 스캐닝 기법]
+          - id: sec-defense
+            title: 보안 장비·공격 대응
+            status: todo
+            items: [방화벽, IDS/IPS, VPN, DoS·DDoS, 무선 보안]
+          - id: sec-tls
+            title: TLS와 인증서
+            status: todo
+            items: [핸드셰이크, 인증서 검증, HSTS]
+      - title: 4. 애플리케이션 보안
+        topics:
+          - id: sec-web
+            title: 웹 취약점
+            status: todo
+            items: [SQL Injection, XSS, CSRF, 파일 업로드, SSRF]
+          - id: sec-secure-coding
+            title: 시큐어 코딩
+            status: todo
+            items: [입력 검증, 세션 관리, 에러 처리, 인증·인가 구현]
+          - id: sec-service
+            title: 서비스 보안
+            status: todo
+            items: [메일, DNS, 웹 서버 설정, 전자상거래]
+      - title: 5. 정보보안 관리·법규
+        topics:
+          - id: sec-risk
+            title: 위험 관리·ISMS
+            status: todo
+            items: [위험 분석, ISMS-P, 보안 정책, 비상 계획]
+          - id: sec-law
+            title: 관련 법규
+            status: todo
+            items: [개인정보 보호법, 정보통신망법, 전자서명법]
+      - title: 6. 시험 대비
+        topics:
+          - id: sec-past
+            title: 기출 복기·오답
+            status: todo
+            items: [필기 기출, 실기 서술형, 오답 노트]
+
+  - id: backend
+    title: 백엔드
+    description: roadmap.sh Backend를 참고해 현재 실무 스택(Java·Spring) 중심으로 재구성했습니다.
+    stages:
+      - title: 1. 기초
+        topics:
+          - id: be-internet
+            title: 인터넷과 HTTP
+            status: todo
+            items: [HTTP 메시지, 상태 코드, 쿠키·세션, DNS, 브라우저 동작]
+          - id: be-os
+            title: OS·네트워크 기초
+            status: todo
+            items: [프로세스·스레드, 메모리, 소켓, 리눅스 명령어]
+          - id: be-git
+            title: Git·협업
+            status: done
+            items: [브랜치 전략, PR 리뷰, 충돌 해결]
+      - title: 2. 언어와 프레임워크
+        topics:
+          - id: be-java
+            title: Java
+            status: done
+            items: [컬렉션, 스트림, 동시성, JVM·GC]
+          - id: be-spring
+            title: Spring Boot
+            status: done
+            items: [DI·AOP, MVC, Security, Batch, 트랜잭션]
+          - id: be-orm
+            title: JPA·Querydsl·MyBatis
+            status: done
+            items: [영속성 컨텍스트, N+1, 쿼리 최적화]
+      - title: 3. 데이터베이스
+        topics:
+          - id: be-rdb
+            title: RDBMS
+            status: doing
+            items: [인덱스, 실행 계획, 트랜잭션·격리 수준, 락, 정규화]
+          - id: be-cache
+            title: 캐시·NoSQL
+            status: todo
+            items: [Redis, 캐시 전략, 일관성]
+      - title: 4. API와 아키텍처
+        topics:
+          - id: be-api
+            title: API 설계
+            status: doing
+            items: [REST, 버전 관리, 페이지네이션, 멱등성, 문서화]
+          - id: be-auth
+            title: 인증·인가
+            status: todo
+            items: [JWT, OAuth 2.0, 세션, RBAC]
+          - id: be-arch
+            title: 아키텍처 패턴
+            status: todo
+            items: [레이어드, 헥사고날, 이벤트 기반, MSA]
+          - id: be-mq
+            title: 메시지 큐
+            status: todo
+            items: [Kafka, RabbitMQ, 비동기 처리, 재시도]
+      - title: 5. 인프라와 운영
+        topics:
+          - id: be-cloud
+            title: 클라우드·컨테이너
+            status: doing
+            items: [AWS, Docker, 네트워크 구성]
+          - id: be-cicd
+            title: CI/CD
+            status: todo
+            items: [GitHub Actions, 배포 전략, 무중단 배포]
+          - id: be-observe
+            title: 모니터링·로깅
+            status: todo
+            items: [로그 수집, 메트릭, 알림, 장애 대응]
+      - title: 6. 품질
+        topics:
+          - id: be-test
+            title: 테스트
+            status: todo
+            items: [단위·통합 테스트, 테스트 더블, 계약 테스트]
+          - id: be-perf
+            title: 성능·확장성
+            status: doing
+            items: [병목 분석, 부하 테스트, 스케일링]
+          - id: be-security
+            title: 백엔드 보안
+            status: todo
+            items: [OWASP Top 10, 시크릿 관리, 감사 로그]

@@ -1,32 +1,26 @@
 {% for item in include.content %}
   {% if item.compact %}
-  <div
-    class="compact-list-item{% if item.title_link %} compact-list-item--clickable{% endif %}"
-    {% if item.title_link %}role="link" tabindex="0" data-track-click="true" data-track-href="{{ item.title_link | relative_url }}" data-track-label="{{ item.title | escape }}" onclick="window.location.href='{{ item.title_link | relative_url }}'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='{{ item.title_link | relative_url }}';}"{% endif %}
-  >
+  {% assign project = site.projects | where: "project_id", item.project | first %}
+  <div class="compact-list-item">
     <div class="compact-list-main">
-      <div class="compact-list-heading">
-        <h4 id="{{ item.title | slugify }}" class="compact-list-title">{{ item.title }}</h4>
-        {%- if item.sub_title -%}<p class="compact-list-sub">{{ item.sub_title }}</p>{%- endif -%}
+      <h4 class="compact-list-title">
+        {% include a.html href=project.url class="compact-title-link" track_label=project.title content=project.title %}
+      </h4>
+      <p class="compact-list-sub">{{ project.summary | escape }}</p>
+    </div>
+    {%- if item.store_link or item.android_link -%}
+      <div class="compact-list-meta">
+        {%- if item.store_link -%}
+          {% include a.html href=item.store_link class="compact-list-badge" track_label=item.store_label content=item.store_label %}
+        {%- endif -%}
+        {%- if item.android_link -%}
+          {% include a.html href=item.android_link class="compact-list-badge" track_label=item.android_label content=item.android_label %}
+        {%- endif -%}
       </div>
-    </div>
-    <div class="compact-list-meta">
-      {%- if item.store_link -%}
-        <a href="{{ item.store_link }}" target="_blank" rel="noopener" class="compact-list-badge compact-list-badge--link" onclick="event.stopPropagation()">
-          {{ item.store_label | default: "App Store" }}
-        </a>
-      {%- endif -%}
-      {%- if item.android_link -%}
-        <a href="{{ item.android_link }}" target="_blank" rel="noopener" class="compact-list-badge compact-list-badge--link compact-list-badge--android" onclick="event.stopPropagation()">
-          {{ item.android_label | default: "Android" }}
-        </a>
-      {%- endif -%}
-      {%- if item.badge -%}<span class="compact-list-badge">{{ item.badge }}</span>{%- endif -%}
-      {%- if item.caption -%}<span class="compact-list-date">{{ item.caption }}</span>{%- endif -%}
-    </div>
+    {%- endif -%}
   </div>
   {% else %}
-  <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}">
+  <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}{% if item.projects %} layout-with-projects{% endif %}">
     <div class="col-xs-12 col-sm-4 col-md-3 col-print-12 details">
       {%- if item.title_link -%}
         <h4 id="{{ item.title | slugify }}">{% include a.html href=item.title_link class="title-link" track_label=item.title content=item.title %}</h4>
@@ -60,6 +54,25 @@
         <p class="quote">{{ item.quote }}</p>
       {%- endif -%}
       {{ item.description | strip | markdownify }}
+      {%- if item.projects -%}
+        <ul class="project-list" aria-label="{{ item.title | escape }} 프로젝트">
+          {%- for project_id in item.projects -%}
+            {%- assign project = site.projects | where: "project_id", project_id | first -%}
+            <li>
+              <a class="project-link" href="{{ project.url | relative_url }}" data-track-click="true" data-track-label="{{ project.title | escape }}">
+                <div class="project-link-heading">
+                  <h5>{{ project.title | escape }}</h5>
+                  {%- if project.period -%}
+                    <span class="project-period">{{ project.period | escape }}</span>
+                  {%- endif -%}
+                </div>
+                <p>{{ project.summary | escape }}</p>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
   {% endif %}
