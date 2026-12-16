@@ -1,41 +1,30 @@
 ---
-# Front matter comment to ensure Jekyll properly reads file.
 ---
 
 @import 'modern-resume-theme';
 
-.about-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+body:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.about-highlight {
+.intro-container .about-highlight {
   display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 14px;
-  align-items: start;
+  grid-template-columns: minmax(130px, 170px) 1fr;
+  gap: 8px 14px;
   padding: 12px 0;
-  border-bottom: 1px solid #e7e7e7;
+
+  p {
+    color: var(--muted);
+    line-height: 1.65;
+    text-align: left;
+  }
 }
 
-.about-highlight:last-child {
-  border-bottom: 0;
-}
-
-.about-highlight-title {
-  font-size: 2rem;
+.intro-container .about-highlight-title {
+  color: var(--heading);
+  font-size: 1.8rem;
   font-weight: 700;
-  line-height: 1.3;
-  color: #1f1f1f;
-  letter-spacing: -0.02em;
-}
-
-.about-highlight p {
-  margin: 0;
-  font-size: 1.7rem;
-  color: #555555;
-  line-height: 1.75;
 }
 
 .about-content {
@@ -44,267 +33,298 @@
 
 .details .title-link,
 .details .title-link:hover {
-  color: inherit;
   font-style: normal;
   font-weight: 500;
-  text-decoration: none;
 }
 
-.details .title-link:hover {
-  text-decoration: underline;
+.project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.detail-link {
-  font-size: 1.4rem;
+.project-list > li,
+.compact-list-item {
+  border-top: 1px solid var(--line);
 }
 
-.list-container .compact-list-item {
+.project-list > li:last-child,
+.compact-list-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.project-link {
+  position: relative;
+  display: block;
+  padding: 13px 36px 13px 10px;
+  color: var(--heading);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--heading);
+    background: var(--surface-hover);
+    text-decoration: none;
+
+    h5, h3 {
+      text-decoration: underline;
+    }
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    text-align: left;
+    line-height: 1.55;
+  }
+}
+
+.project-link-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+
+  h5, h3 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+  }
+}
+
+.project-period {
+  color: var(--muted);
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.project-arrow {
+  position: absolute;
+  right: 10px;
+  top: 13px;
+  color: var(--link);
+  font-size: 1.8rem;
+}
+
+.compact-list-item {
+  position: relative;
   display: flex;
   justify-content: space-between;
-  gap: 16px;
   align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid #e7e7e7;
-  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  gap: 12px;
+  padding: 16px 10px;
+
+  &:hover,
+  &:focus-within {
+    background: var(--surface-hover);
+  }
 }
 
-.list-container .compact-list-item:first-child {
-  border-top: 1px solid #e7e7e7;
+.compact-list-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+
+  a {
+    color: var(--heading);
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
 }
 
-.list-container .compact-list-item--clickable {
-  cursor: pointer;
+.compact-list-sub {
+  margin: 5px 0 0;
+  color: var(--muted);
+  text-align: left;
 }
 
-.list-container .compact-list-item--clickable:hover {
-  background: #faf7f2;
-  transform: translateY(-1px);
-}
-
-.list-container .compact-list-main {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.list-container .compact-list-heading {
+.compact-list-meta {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.list-container .compact-list-title {
-  margin: 0 !important;
-  font-size: 2rem !important;
-  font-weight: 700 !important;
-  line-height: 1.45 !important;
-  letter-spacing: -0.02em !important;
-  color: #171717 !important;
-}
-
-.list-container .compact-list-title .compact-title-link,
-.list-container .compact-list-title .compact-title-link:hover {
-  color: #171717 !important;
-  font-style: normal !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-}
-
-.list-container .compact-list-title .compact-title-link:hover {
-  color: #111111 !important;
-  text-decoration: underline !important;
-}
-
-.list-container .compact-list-sub {
-  margin: 0 !important;
-  font-size: 1.25rem !important;
-  line-height: 1.5 !important;
-  color: #666666 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.list-container .compact-list-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.list-container .compact-list-badge {
-  display: inline-flex;
-  align-items: center;
+.compact-list-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f4e9d3;
-  color: #8c6a1c;
-  font-size: 1rem;
+  background: var(--badge-background);
+  color: var(--badge-text);
+  font-size: 1.3rem;
   font-weight: 600;
-}
 
-.list-container .compact-list-badge--link,
-.list-container .compact-list-badge--link:hover {
-  text-decoration: none !important;
-  cursor: pointer;
-}
-
-.list-container .compact-list-badge--link:hover {
-  background: #ead7ae;
-  color: #6f5210;
-}
-
-.list-container .compact-list-badge--android {
-  background: #e2f0de;
-  color: #2e6b33;
-}
-
-.list-container .compact-list-badge--android:hover {
-  background: #cee7c8;
-  color: #245628;
-}
-
-.list-container .compact-list-date {
-  font-size: 1.1rem;
-  color: #777777;
+  &:hover,
+  &:focus-visible {
+    color: var(--badge-text);
+  }
 }
 
 .post-page {
-  padding-top: 40px;
+  padding: 40px 0;
 }
 
 .post-shell {
   max-width: 860px;
 }
 
-.post-back,
-.post-back:hover {
-  display: inline-flex;
-  margin-bottom: 18px;
-  color: #666666;
-  font-size: 1.3rem;
-  text-decoration: none;
-}
-
-.post-back:hover {
-  color: #111111;
-  text-decoration: underline;
-}
-
-.post-article {
-  padding-top: 10px;
+.post-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
 }
 
 .post-meta {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   margin-bottom: 10px;
-  font-size: 1.2rem;
-  color: #777777;
+  font-size: 1.4rem;
+  color: var(--muted);
 }
 
 .post-title {
-  margin: 0 0 10px !important;
-  font-size: 3.6rem !important;
-  line-height: 1.2 !important;
-  letter-spacing: -0.03em !important;
-  color: #111111 !important;
-  text-align: left !important;
+  margin: 0 0 14px;
+  font-size: 3.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
 .post-author {
-  margin: 0 0 24px;
-  font-size: 1.4rem;
-  color: #666666;
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.post-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 1.35rem;
+  }
 }
 
 .post-body {
   font-size: 1.7rem;
-  line-height: 1.9;
-  color: #333333;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+
+  h2, h3 {
+    margin: 28px 0 10px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 2.3rem;
+  }
+
+  h3 {
+    padding: 0;
+    border: 0;
+    font-size: 1.9rem;
+    text-align: left;
+  }
+
+  p, ul, ol {
+    margin: 0 0 14px;
+    font-size: inherit;
+    text-align: left;
+  }
+
+  ul, ol {
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  pre, code {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--line);
+  }
+
+  blockquote {
+    border-color: var(--line);
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+
+  .task-list-item {
+    list-style: none;
+  }
+
+  .task-list-item-checkbox {
+    display: inline;
+    margin-right: 6px;
+  }
 }
 
-.post-body h2 {
-  margin-top: 34px;
-  margin-bottom: 14px;
-  font-size: 2.3rem;
-  line-height: 1.4;
-  color: #111111;
+.post-body .study-topic .project-list {
+  padding-left: 0;
+
+  li, h3, p {
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.8rem;
+  }
 }
 
-.post-body h3 {
-  margin-top: 28px;
-  margin-bottom: 12px;
-  font-size: 1.9rem;
-  line-height: 1.4;
-  color: #111111;
-}
-
-.post-body p,
-.post-body ul,
-.post-body ol {
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-
-.post-body ul,
-.post-body ol {
-  padding-left: 24px;
-}
-
-.post-body li {
-  margin-bottom: 8px;
+@media screen and (min-width: 768px) {
+  .layout-with-projects .details {
+    align-self: flex-start;
+  }
 }
 
 @media screen and (max-width: 767px) {
-  .about-highlight {
+  .intro-container .about-highlight {
     grid-template-columns: 1fr;
-    gap: 6px;
   }
 
-  .about-highlight-title {
-    font-size: 1.8rem;
-  }
-
-  .about-highlight p {
-    font-size: 1.6rem;
-  }
-
-  .list-container .compact-list-item {
+  .compact-list-item {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .list-container .compact-list-heading {
-    display: block;
-  }
-
-  .list-container .compact-list-title {
-    font-size: 1.7rem !important;
-  }
-
-  .list-container .compact-list-sub {
-    margin-top: 4px !important;
-    font-size: 1.2rem !important;
-    white-space: normal;
-  }
-
-  .list-container .compact-list-actions {
-    gap: 10px;
-  }
-
-  .list-container .compact-list-meta {
-    gap: 8px;
-    flex-wrap: wrap;
+  .post-page {
+    padding-top: 12px;
   }
 
   .post-title {
-    font-size: 2.8rem !important;
+    font-size: 2.8rem;
   }
 
   .post-body {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 }
 

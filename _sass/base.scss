@@ -77,13 +77,13 @@ table {
   width: 100%; }
 
 th {
-  border-bottom: 1px solid #a6a6a6;
+  border-bottom: 1px solid var(--line);
   font-weight: 600;
   padding: 0.75rem 0;
   text-align: left; }
 
 td {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--line);
   padding: 0.75rem 0; }
 
 tr,
@@ -92,7 +92,7 @@ th {
   vertical-align: middle; }
 
 hr {
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--line);
   border-left: 0;
   border-right: 0;
   border-top: 0;
@@ -147,7 +147,7 @@ html {
     top: 0px; }
 
 body {
-  background: #ffffff;
+  background: var(--page-background);
   font-family: Roboto, sans-serif;
   -webkit-font-smoothing: antialiased; }
 

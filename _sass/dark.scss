@@ -1,15 +1,43 @@
-.dark {
-  background-color: #222;
-  color: #e6e6e6;
+:root {
+  color-scheme: light;
+  --page-background: #fff;
+  --text: #303438;
+  --heading: #171b20;
+  --muted: #515b64;
+  --link: #245a9a;
+  --link-active: #173f70;
+  --line: #d6dce1;
+  --surface: #f2f5f7;
+  --surface-hover: #eaf1f8;
+  --badge-background: #eaf1f8;
+  --badge-text: #234d7c;
+  --contact-icon: #565f69;
 }
 
-.dark {
-  mark {
-    color: #222;
-    background-color: #e6e6e6;
-  }
+@mixin dark-palette {
+  color-scheme: dark;
+  --page-background: #1e2228;
+  --text: #e1e7ef;
+  --heading: #f4f7fa;
+  --muted: #b6c2ce;
+  --link: #a8ceff;
+  --link-active: #d3e7ff;
+  --line: #4b5663;
+  --surface: #292f38;
+  --surface-hover: #303e4e;
+  --badge-background: #32465c;
+  --badge-text: #e0ecfb;
+  --contact-icon: #b6c2ce;
+}
 
-  a {
-    color: #477dca;
+@media screen {
+  .theme-dark {
+    @include dark-palette;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .theme-auto {
+    @include dark-palette;
   }
 }

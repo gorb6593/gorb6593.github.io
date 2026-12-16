@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+{%- include html-open.html -%}
 
 {%- include head.html -%}
 
-<body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
+<body>
 
   <div class="page-section" data-track-section="header">
   {%- include header.html -%}
@@ -22,8 +21,8 @@
 
       {%- if site.version == 2 -%}
         {% for section in site.content %}
-          <div class="container {{ section.layout }}-container page-section" data-track-section="{{ section.title | slugify }}">
-            <h3 id="{{ section.title | slugify }}">{{ section.title }}</h3>
+          <div class="container {{ section.layout }}-container page-section" data-track-section="{{ section.id | default: section.title | slugify }}">
+            <h3 id="{{ section.id | default: section.title | slugify }}">{{ section.title }}</h3>
             {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}
           </div>
         {% endfor %}
@@ -36,9 +35,6 @@
   <div class="page-section" data-track-section="footer">
   {%- include footer.html -%}
 </div>
-  {% if site.darkmode == false %}
-    <script src="{{ '/assets/js/index.js' | relative_url }}"></script>
-  {% endif %}
   <script>
     window.TRACKING_API_BASE_URL = {{ site.tracking_api_base_url | jsonify }};
   </script>

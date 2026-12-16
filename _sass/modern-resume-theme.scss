@@ -55,7 +55,7 @@
 
   .about-highlight {
     padding-bottom: 8px;
-    border-bottom: 1px solid #ececec;
+    border-bottom: 1px solid var(--line);
 
     &:last-child {
       padding-bottom: 0;
@@ -84,7 +84,7 @@
 
 .border-weak  {
   padding-bottom: 8px;
-  border-bottom: dashed 1px #CCCCCC;
+  border-bottom: dashed 1px var(--line);
 }
 
 .layout {
@@ -204,14 +204,14 @@
 .contact a {
   line-height: 50px;
   margin-left: 30px;
-  color: #BBBBBB;
+  color: var(--contact-icon);
   -webkit-transition: color 0.4s ease;
   -moz-transition: color 0.4s ease;
   transition: color 0.4s ease;
 }
 
 .contact a:hover {
-  color: #4C4C4C;
+  color: var(--heading);
 }
 
 p.quote {

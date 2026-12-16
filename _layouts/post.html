@@ -1,27 +1,37 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'ko' }}">
+{%- include html-open.html -%}
 {%- include head.html -%}
-<body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
-  <main class="page-content post-page" aria-label="Content">
+<body>
+  <main class="page-content post-page" aria-label="콘텐츠">
     <div class="wrapper">
       <div class="container post-shell page-section" data-track-section="post">
-        <a class="post-back" href="{{ '/' | relative_url }}" data-track-click="true" data-track-label="post-back-home">← 홈으로</a>
+        {%- assign back_url = page.back_url | default: '/' -%}
+        {%- assign back_label = page.back_label | default: '홈으로' -%}
+        <a class="post-back" href="{{ back_url | relative_url }}" data-track-click="true" data-track-label="{{ back_label | escape }}">← {{ back_label }}</a>
 
         <article class="post-article">
-          <div class="post-meta">
-            {%- if page.date -%}
-              <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
-            {%- endif -%}
-            {%- if page.tags and page.tags.size > 0 -%}
-              <span>·</span>
-              <span>{{ page.tags | join: " · " }}</span>
-            {%- endif -%}
-          </div>
+          {%- if page.period or page.date or page.tags or page.company -%}
+            <div class="post-meta">
+              {%- if page.company -%}<span>{{ page.company | escape }}</span>{%- endif -%}
+              {%- if page.period -%}
+                <span>{{ page.period | escape }}</span>
+              {%- elsif page.date -%}
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+              {%- endif -%}
+              {%- if page.tags and page.tags.size > 0 -%}
+                <span>{{ page.tags | join: " · " | escape }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
 
-          <h1 class="post-title">{{ page.title }}</h1>
+          <h1 class="post-title">{{ page.title | escape }}</h1>
 
           {%- if page.author -%}
-            <p class="post-author">{{ page.author }}</p>
+            <p class="post-author">{{ page.author | escape }}</p>
+          {%- endif -%}
+          {%- if page.stack and page.stack.size > 0 -%}
+            <ul class="post-stack" aria-label="기술 스택">
+              {%- for technology in page.stack -%}<li>{{ technology | escape }}</li>{%- endfor -%}
+            </ul>
           {%- endif -%}
 
           <div class="post-body">
@@ -31,9 +41,11 @@
       </div>
     </div>
   </main>
-  <script>
-    window.TRACKING_API_BASE_URL = {{ site.tracking_api_base_url | jsonify }};
-  </script>
-  <script src="{{ '/assets/js/tracking.js' | relative_url }}"></script>
+  {%- unless page.tracking == false %}
+    <script>
+      window.TRACKING_API_BASE_URL = {{ site.tracking_api_base_url | jsonify }};
+    </script>
+    <script src="{{ '/assets/js/tracking.js' | relative_url }}"></script>
+  {%- endunless %}
 </body>
 </html>
